@@ -1,0 +1,398 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdf6ff;--bg2:#f0e6ff;--card:#fff;--text:#2d1b4e;--text2:#7c5cbf;
+  --accent:#9b5de5;--accent2:#f72585;--gold:#f4a623;--border:#ddd0f7;
+  --input-bg:#faf3ff;--shadow:rgba(155,93,229,0.15);
+}
+.dark{
+  --bg:#0d0818;--bg2:#180d2e;--card:#1a0f30;--text:#e8d5ff;--text2:#aa88ee;
+  --accent:#bb86ff;--accent2:#ff6bae;--gold:#ffd060;--border:#3a1f6e;
+  --input-bg:#240f45;--shadow:rgba(187,134,255,0.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:600px;transition:background .4s,color .4s;position:relative;overflow-x:hidden}
+.bg-emojis{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-em{position:absolute;font-size:1.4rem;opacity:.07;animation:bgFloat linear infinite}
+@keyframes bgFloat{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-100px) rotate(360deg)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;display:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+#root{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:16px 14px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.logo{font-size:1.25rem;font-weight:800;color:var(--accent)}
+.logo em{color:var(--gold);font-style:normal}
+.theme-btn{background:var(--card);border:1.5px solid var(--border);border-radius:40px;padding:6px 16px;font-size:1.3rem;cursor:pointer;transition:.25s;user-select:none}
+.theme-btn:hover{transform:scale(1.1)}
+
+/* PAGES */
+.page{display:none}
+.page.on{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.home-hero{text-align:center;padding:30px 10px 20px}
+.bounce{display:inline-block;font-size:3.5rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.home-hero h1{font-size:1.9rem;font-weight:900;margin:10px 0 6px;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.home-hero p{color:var(--text2);font-size:.93rem}
+.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.hcard{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:28px 18px;text-align:center;cursor:pointer;transition:.3s;box-shadow:0 4px 18px var(--shadow)}
+.hcard:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 10px 32px var(--shadow)}
+.hcard .ico{font-size:2.6rem;margin-bottom:10px;display:block}
+.hcard h2{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.hcard p{font-size:.8rem;color:var(--text2)}
+.deco-row{text-align:center;margin-top:28px;font-size:1.8rem;letter-spacing:.2rem;opacity:.45}
+
+/* INNER PAGES */
+.page-head{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.back{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:6px 14px;cursor:pointer;font-size:.88rem;color:var(--text2);transition:.2s}
+.back:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.page-head h2{font-size:1.3rem;font-weight:800;color:var(--text)}
+
+/* FORM CARD */
+.fcard{background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:22px 20px;box-shadow:0 4px 22px var(--shadow)}
+.fgrp{margin-bottom:16px}
+.fgrp label{display:block;font-size:.8rem;font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:.03em}
+.fgrp label.gold-lbl{color:var(--gold)}
+.fgrp input,.fgrp textarea{width:100%;background:var(--input-bg);border:1.5px solid var(--border);border-radius:11px;padding:10px 13px;font-size:.92rem;color:var(--text);font-family:inherit;outline:none;transition:.25s}
+.fgrp input:focus,.fgrp textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(155,93,229,.14)}
+.fgrp input.gold-inp{border-color:rgba(244,166,35,.5)}
+.fgrp input.gold-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,166,35,.15)}
+.fgrp textarea{resize:vertical;min-height:85px}
+.hint{font-size:.73rem;color:var(--text2);margin-top:4px;opacity:.8}
+.btn-main{width:100%;background:linear-gradient(130deg,var(--accent),#7b3fcf);border:none;border-radius:13px;padding:13px;font-size:.98rem;font-weight:800;color:#fff;cursor:pointer;margin-top:6px;transition:.3s;letter-spacing:.02em}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(155,93,229,.4)}
+.btn-main:active{transform:scale(.98)}
+
+/* ALERTS */
+.alert{border-radius:12px;padding:12px 15px;margin-top:12px;font-size:.88rem;font-weight:600;display:none}
+.alert.on{display:flex;align-items:center;gap:8px;animation:fadeUp .3s}
+.alert.ok{background:#e8f9f0;border:1.5px solid #2ecc71;color:#1a6e3e}
+.alert.err{background:#ffeaea;border:1.5px solid #e74c3c;color:#922;font-size:.85rem}
+.dark .alert.ok{background:#0e2e1e;color:#4ade80;border-color:#2ecc71}
+.dark .alert.err{background:#2e0e0e;color:#ff8888;border-color:#e74c3c}
+
+/* GREETING */
+.greeting-wrap{text-align:center}
+.gcard{background:var(--card);border:2px solid var(--accent);border-radius:26px;padding:30px 24px;position:relative;overflow:hidden;box-shadow:0 8px 40px var(--shadow);margin-bottom:16px}
+.gcard-ribbon{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold),var(--accent))}
+.fe-zone{height:55px;position:relative;overflow:hidden;margin-bottom:6px}
+.fe{position:absolute;font-size:1.7rem;animation:feUp linear infinite;opacity:0}
+@keyframes feUp{0%{transform:translateY(55px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.g-emojis{font-size:2rem;letter-spacing:.18rem;margin:8px 0;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.g-name{font-size:2rem;font-weight:900;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:8px 0}
+.g-sub{font-size:.88rem;color:var(--text2);margin-bottom:14px}
+.g-msg{font-size:.95rem;color:var(--text2);line-height:1.75;padding:14px 18px;background:var(--bg2);border-radius:13px;text-align:left;font-style:italic;border-left:3px solid var(--accent);margin:0 0 14px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:6px 16px;border-radius:30px;font-size:.83rem;font-weight:700;margin:4px}
+.badge.purple{background:linear-gradient(130deg,var(--accent),var(--accent2));color:#fff}
+.badge.gold{background:rgba(244,166,35,.15);color:var(--gold);border:1px solid rgba(244,166,35,.4)}
+.g-deco{font-size:1.5rem;letter-spacing:.14rem;margin-top:14px;animation:glow 3s ease-in-out infinite}
+.g-footer{font-size:.72rem;color:var(--text2);margin-top:10px;opacity:.55}
+.dl-btn{background:linear-gradient(130deg,var(--gold),#d4890a);border:none;border-radius:13px;padding:13px 32px;font-size:.97rem;font-weight:800;color:#2d1400;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:7px}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(244,166,35,.4)}
+.dl-btn:disabled{opacity:.6;cursor:default;transform:none}
+@media(max-width:480px){.home-cards{grid-template-columns:1fr}.home-hero h1{font-size:1.5rem}}
+</style>
+
+<div class="bg-emojis" id="bgEm"></div>
+<div class="stars" id="starsEl"></div>
+
+<div id="root">
+  <div class="topbar">
+    <div class="logo">Birthday <em>✨</em> Wishes</div>
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="page on" id="pg-home">
+    <div class="home-hero">
+      <span class="bounce">🎂</span>
+      <h1>Royal Birthday Wishes</h1>
+      <p>Register & discover heartfelt birthday greetings 💌</p>
+    </div>
+    <div class="home-cards">
+      <div class="hcard" id="go-register">
+        <span class="ico">🎁</span>
+        <h2>Register Birthday</h2>
+        <p>Add your friend's special day</p>
+      </div>
+      <div class="hcard" id="go-search">
+        <span class="ico">🔍</span>
+        <h2>Search Birthday</h2>
+        <p>Find a birthday greeting</p>
+      </div>
+    </div>
+    <div class="deco-row">🌸 🎀 🎊 🧸 🌺 🎈</div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="page" id="pg-register">
+    <div class="page-head">
+      <button class="back" id="back-reg">← Back</button>
+      <h2>🎁 Register Birthday</h2>
+    </div>
+    <div class="fcard">
+      <div class="fgrp"><label>Friend's Name 🌸</label><input type="text" id="r-name" placeholder="e.g. Priya Sharma"></div>
+      <div class="fgrp"><label>Date of Birth 🎂</label><input type="date" id="r-dob"></div>
+      <div class="fgrp"><label>Birthday Wish / Message 💌</label><textarea id="r-msg" placeholder="Write something magical for them..."></textarea></div>
+      <div class="fgrp"><label>Your Name (Wishing Person) 🌟</label><input type="text" id="r-from" placeholder="e.g. Amudhan"></div>
+      <div class="fgrp">
+        <label class="gold-lbl">⭐ When Our Friendship Starts</label>
+        <input type="date" id="r-friend" class="gold-inp">
+        <div class="hint">💡 This is your unique secret code — must match exactly when searching</div>
+      </div>
+      <button class="btn-main" id="btn-register">🎊 Register Birthday</button>
+      <div class="alert ok" id="reg-ok">🎉 Birthday registered! Your friend will feel so special!</div>
+      <div class="alert err" id="reg-err"></div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="page" id="pg-search">
+    <div class="page-head">
+      <button class="back" id="back-srch">← Back</button>
+      <h2>🔍 Find Birthday</h2>
+    </div>
+    <div class="fcard">
+      <p style="font-size:.85rem;color:var(--text2);margin-bottom:16px;padding:10px 13px;background:var(--bg2);border-radius:10px">
+        🗝️ Enter all three keys below to unlock a birthday greeting
+      </p>
+      <div class="fgrp"><label>Date of Birth 🎂</label><input type="date" id="s-dob"></div>
+      <div class="fgrp"><label>Wishing Person's Name 🌟</label><input type="text" id="s-from" placeholder="Who sent the wish?"></div>
+      <div class="fgrp">
+        <label class="gold-lbl">⭐ When Our Friendship Starts</label>
+        <input type="date" id="s-friend" class="gold-inp">
+      </div>
+      <button class="btn-main" id="btn-search">🔮 Find My Birthday Wish</button>
+      <div class="alert err" id="srch-err"></div>
+    </div>
+  </div>
+
+  <!-- GREETING -->
+  <div class="page" id="pg-greeting">
+    <div class="page-head">
+      <button class="back" id="back-greet">← Back</button>
+      <h2>🎉 Your Greeting</h2>
+    </div>
+    <div class="greeting-wrap">
+      <div class="gcard" id="gcard">
+        <div class="gcard-ribbon"></div>
+        <div class="fe-zone" id="fe-zone"></div>
+        <div class="g-emojis">🎂 🎁 🎊 🌸 ✨ 🎈</div>
+        <div class="g-name" id="g-name">—</div>
+        <div class="g-sub">is turning a year more magical! 🌟</div>
+        <div class="g-msg" id="g-msg">—</div>
+        <div>
+          <span class="badge purple">💌 With love from <strong id="g-from" style="margin-left:4px">—</strong></span>
+        </div>
+        <div style="margin-top:8px">
+          <span class="badge gold">⭐ Friends since <strong id="g-since" style="margin-left:4px">—</strong></span>
+        </div>
+        <hr style="border:none;border-top:1px dashed var(--border);margin:16px 0">
+        <div class="g-deco">🥳 🎀 🌺 🎠 🦋 🌈 💫</div>
+        <div class="g-footer">Made with 💜 on Birthday Wishes ✨</div>
+      </div>
+      <button class="dl-btn" id="btn-dl">📸 Download This Greeting</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  const STORE='bday_v3';
+  let dark=false;
+
+  // ---- THEME ----
+  document.getElementById('themeBtn').onclick=function(){
+    dark=!dark;
+    document.body.classList.toggle('dark',dark);
+    this.textContent=dark?'☀️':'🌙';
+    renderStars();
+  };
+
+  function renderStars(){
+    const el=document.getElementById('starsEl');
+    el.innerHTML='';
+    if(!dark){el.style.display='none';return;}
+    el.style.display='block';
+    for(let i=0;i<55;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      const sz=1+Math.random()*2.5;
+      s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+Math.random()*3+'s';
+      el.appendChild(s);
+    }
+  }
+
+  // ---- BG EMOJIS ----
+  const ems=['🌸','🎈','🎀','✨','💫','🦋','🌺','🎊','🎁','🥳'];
+  const bg=document.getElementById('bgEm');
+  for(let i=0;i<14;i++){
+    const d=document.createElement('div');
+    d.className='bg-em';
+    d.textContent=ems[i%ems.length];
+    d.style.cssText='left:'+Math.random()*95+'%;animation-duration:'+(12+Math.random()*10)+'s;animation-delay:'+Math.random()*10+'s';
+    bg.appendChild(d);
+  }
+
+  // ---- PAGE NAVIGATION ----
+  function goTo(id){
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+    const pg=document.getElementById(id);
+    pg.classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('go-register').onclick=function(){
+    clearReg();
+    goTo('pg-register');
+  };
+  document.getElementById('go-search').onclick=function(){
+    clearSrch();
+    goTo('pg-search');
+  };
+  document.getElementById('back-reg').onclick=function(){goTo('pg-home');};
+  document.getElementById('back-srch').onclick=function(){goTo('pg-home');};
+  document.getElementById('back-greet').onclick=function(){goTo('pg-search');};
+
+  // ---- STORAGE HELPERS ----
+  async function loadAll(){
+    try{
+      const r=await window.storage.get(STORE);
+      if(!r)return[];
+      return JSON.parse(r.value)||[];
+    }catch(e){return[];}
+  }
+  async function saveAll(arr){
+    try{await window.storage.set(STORE,JSON.stringify(arr));}catch(e){}
+  }
+  function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+
+  // ---- CLEAR FORMS ----
+  function clearReg(){
+    ['r-name','r-dob','r-msg','r-from','r-friend'].forEach(function(id){
+      document.getElementById(id).value='';
+    });
+    hide('reg-ok');hide('reg-err');
+  }
+  function clearSrch(){
+    ['s-dob','s-from','s-friend'].forEach(function(id){
+      document.getElementById(id).value='';
+    });
+    hide('srch-err');
+  }
+  function show(id,txt){
+    const el=document.getElementById(id);
+    if(txt)el.innerHTML=(el.classList.contains('err')?'':'')+(el.childNodes[0]?'':'')+txt;
+    el.classList.add('on');
+  }
+  function hide(id){document.getElementById(id).classList.remove('on');}
+
+  // ---- REGISTER ----
+  document.getElementById('btn-register').onclick=async function(){
+    hide('reg-ok');hide('reg-err');
+    const name=document.getElementById('r-name').value.trim();
+    const dob=document.getElementById('r-dob').value;
+    const msg=document.getElementById('r-msg').value.trim();
+    const from=document.getElementById('r-from').value.trim();
+    const friend=document.getElementById('r-friend').value;
+    if(!name||!dob||!msg||!from||!friend){
+      show('reg-err','⚠️ Please fill in all fields before registering!');
+      return;
+    }
+    const all=await loadAll();
+    const dup=all.some(function(e){
+      return e.dob===dob&&norm(e.from)===norm(from)&&e.friend===friend;
+    });
+    if(dup){
+      show('reg-err','⚠️ A birthday with this DOB, your name, and friendship date already exists!');
+      return;
+    }
+    all.push({name:name,dob:dob,msg:msg,from:from,friend:friend});
+    await saveAll(all);
+    show('reg-ok');
+    clearReg();
+    setTimeout(function(){hide('reg-ok');},4000);
+  };
+
+  // ---- SEARCH ----
+  document.getElementById('btn-search').onclick=async function(){
+    hide('srch-err');
+    const dob=document.getElementById('s-dob').value;
+    const from=document.getElementById('s-from').value.trim();
+    const friend=document.getElementById('s-friend').value;
+    if(!dob||!from||!friend){
+      show('srch-err','⚠️ Please fill all three fields to find your greeting!');
+      return;
+    }
+    const all=await loadAll();
+    let match=null;
+    for(let i=0;i<all.length;i++){
+      const e=all[i];
+      if(e.dob===dob&&norm(e.from)===norm(from)&&e.friend===friend){match=e;break;}
+    }
+    if(!match){
+      show('srch-err','💔 No greeting found. Check that DOB, your name, and friendship date all match exactly!');
+      return;
+    }
+    showGreeting(match);
+  };
+
+  // ---- GREETING ----
+  const feEmojis=['🎂','🎁','🎊','🌸','✨','🎈','🎀','🥳','💫','🌺','🦋','🌈','💜','🌟','🎶'];
+  function buildFE(){
+    const z=document.getElementById('fe-zone');
+    z.innerHTML='';
+    for(let i=0;i<10;i++){
+      const d=document.createElement('div');
+      d.className='fe';
+      d.textContent=feEmojis[Math.floor(Math.random()*feEmojis.length)];
+      d.style.cssText='left:'+Math.floor(Math.random()*88)+'%;animation-duration:'+(3+Math.random()*3)+'s;animation-delay:'+Math.random()*3+'s';
+      z.appendChild(d);
+    }
+  }
+  function fmtDate(d){
+    if(!d)return'';
+    const parts=d.split('-');
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return parts[2]+' '+months[parseInt(parts[1])-1]+' '+parts[0];
+  }
+  function showGreeting(e){
+    document.getElementById('g-name').textContent=e.name;
+    document.getElementById('g-msg').textContent=e.msg;
+    document.getElementById('g-from').textContent=e.from;
+    document.getElementById('g-since').textContent=fmtDate(e.friend);
+    buildFE();
+    goTo('pg-greeting');
+  }
+
+  // ---- DOWNLOAD ----
+  document.getElementById('btn-dl').onclick=async function(){
+    const btn=this;
+    btn.disabled=true;
+    btn.textContent='⏳ Preparing...';
+    const card=document.getElementById('gcard');
+    try{
+      const cvs=await html2canvas(card,{
+        backgroundColor:dark?'#1a0f30':'#ffffff',
+        scale:2,
+        useCORS:true,
+        logging:false
+      });
+      const a=document.createElement('a');
+      a.download='birthday-wish-'+Date.now()+'.png';
+      a.href=cvs.toDataURL('image/png');
+      a.click();
+      btn.textContent='✅ Downloaded!';
+      setTimeout(function(){btn.textContent='📸 Download This Greeting';btn.disabled=false;},2500);
+    }catch(ex){
+      btn.textContent='📸 Download This Greeting';
+      btn.disabled=false;
+    }
+  };
+
+})();
+</script>
